@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://ndbqvduglqojobhwutwy.supabase.co; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>Finances sign-in</title>
+  <link rel="stylesheet" href="/finances-signin/style.css">
+  <script src="/finances-signin/consent.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Finances sign-in</h1>
+
+    <p id="status" role="status">Loading...</p>
+
+    <form id="signin" hidden>
+      <label>Email <input id="email" type="email" autocomplete="username" required></label>
+      <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Sign in</button>
+    </form>
+
+    <section id="consent" hidden>
+      <p><strong id="client"></strong> wants read-only access to your finances data.</p>
+      <dl>
+        <dt>Signed in as</dt><dd id="user"></dd>
+        <dt>Sends you back to</dt><dd id="redirect"></dd>
+        <dt>Scopes</dt><dd><ul id="scopes"></ul></dd>
+      </dl>
+      <div class="buttons">
+        <button id="approve" type="button">Approve</button>
+        <button id="deny" type="button" class="secondary">Deny</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
